@@ -144,12 +144,10 @@ namespace number_to_text {
             const Form form = get_form(part);
             const std::wstring form_str = rank.forms[static_cast<size_t>(form)];
 
-            // Маскирование нулевых разрядов
             append(result, trip_str.substr(0, exists * trip_str.length()));
             append(result, form_str.substr(0, exists * form_str.length()));
         }
 
-        // ИСПРАВЛЕНИЕ: append(str, pos, len) вместо append(str, count)
         static const std::wstring zero = L"ноль";
         result.append(zero, 0, static_cast<size_t>(result.empty()) * zero.size());
 
